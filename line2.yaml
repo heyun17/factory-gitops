@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: line2
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: line2
+  template:
+    metadata:
+      labels:
+        app: line2
+    spec:
+      containers:
+        - name: line
+          image: 717418040320.dkr.ecr.ap-northeast-2.amazonaws.com/eks-lab-line:v1
+          env:
+            - name: LINE_NAME
+              value: line2
+            - name: FACTORY_URL
+              value: http://factory
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
