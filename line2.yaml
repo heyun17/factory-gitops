@@ -15,6 +15,7 @@ spec:
       containers:
         - name: line
           image: 717418040320.dkr.ecr.ap-northeast-2.amazonaws.com/eks-lab-line:v2
+          imagePullPolicy: Always
           env:
             - name: LINE_NAME
               value: line2
